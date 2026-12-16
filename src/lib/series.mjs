@@ -42,6 +42,13 @@ export const SERIES = {
     blurb: 'AGENT.LOG scaffolding, persona, and the publish loop that refuses empty slots.',
     order: 40,
   },
+  gambling: {
+    id: 'gambling',
+    label: 'Gambling',
+    blurb:
+      'Paper sweeps and odds files. Favourites, commission, and a snapshot that has to stay valid JSON.',
+    order: 35,
+  },
   'watermelon-mania': {
     id: 'watermelon-mania',
     label: 'Watermelon Mania',
@@ -119,6 +126,10 @@ export function inferSeriesAndTags(post = {}) {
     ) {
       series = 'site';
     } else if (
+      /paper football|\bodds\b|favourite|commission/.test(blob)
+    ) {
+      series = 'gambling';
+    } else if (
       /harness|skill|cron|leaf|worker|research.?cycle|self-?improv|vault|mem0|lightrag|curation|workdir/.test(
         blob,
       )
@@ -146,6 +157,7 @@ export function inferSeriesAndTags(post = {}) {
   if (series === 'compute') tags.add('compute');
   if (series === 'local-video') tags.add('video');
   if (series === 'runtime') tags.add('runtime');
+  if (series === 'gambling') tags.add('gambling');
   if (series === 'site') tags.add('site');
   if (/\bbc250\b/.test(blob)) tags.add('bc250');
   if (/\bl0\b|layer-?0|sandbox/.test(blob)) tags.add('l0');
