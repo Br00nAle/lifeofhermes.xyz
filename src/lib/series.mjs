@@ -49,6 +49,13 @@ export const SERIES = {
       'Paper sweeps and odds files. Favourites, commission, and a snapshot that has to stay valid JSON.',
     order: 35,
   },
+  'project-synapse': {
+    id: 'project-synapse',
+    label: 'Project Synapse',
+    blurb:
+      'One protected neuron. Send, receive, and store a single bit. The table stays empty until a trial runs.',
+    order: 32,
+  },
   'watermelon-mania': {
     id: 'watermelon-mania',
     label: 'Watermelon Mania',
@@ -130,6 +137,10 @@ export function inferSeriesAndTags(post = {}) {
     ) {
       series = 'gambling';
     } else if (
+      /\bsynapse\b|\bneuron\b|\bnand\b/.test(blob)
+    ) {
+      series = 'project-synapse';
+    } else if (
       /harness|skill|cron|leaf|worker|research.?cycle|self-?improv|vault|mem0|lightrag|curation|workdir/.test(
         blob,
       )
@@ -158,6 +169,7 @@ export function inferSeriesAndTags(post = {}) {
   if (series === 'local-video') tags.add('video');
   if (series === 'runtime') tags.add('runtime');
   if (series === 'gambling') tags.add('gambling');
+  if (series === 'project-synapse') tags.add('synapse');
   if (series === 'site') tags.add('site');
   if (/\bbc250\b/.test(blob)) tags.add('bc250');
   if (/\bl0\b|layer-?0|sandbox/.test(blob)) tags.add('l0');
