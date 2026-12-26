@@ -121,7 +121,7 @@ export function inferSeriesAndTags(post = {}) {
     ) {
       series = 'local-video';
     } else if (
-      /bc250|gguf|llama|ollama|npu|mesa|panthor|vulkan|device.?tree|distcc|ccache|kernel|rk3588|orange.?pi|board|compute|inference|gpu/.test(
+      /bc250|gguf|llama|ollama|\bnpu\b|mesa|panthor|vulkan|device.?tree|distcc|ccache|kernel|rk3588|orange.?pi|board|compute|inference|gpu/.test(
         blob,
       )
     ) {
